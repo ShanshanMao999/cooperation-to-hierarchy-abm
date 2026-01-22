@@ -219,7 +219,7 @@ def random_death_with_priority():
         if ag.age < 2:
             age_factor = 0.5
         elif ag.age > 40:
-            age_factor = 2 + (ag.age - 40) // 10  # 每超过 10 岁增加 1
+            age_factor = 2 + (ag.age - 40) // 10  
         else:
             age_factor = 0
         energy_factor = (3 - ag.energy) if ag.energy < 3 else 0
@@ -440,7 +440,7 @@ class Agent:
 
     def die(self):
         self.alive = False
-        print(f"Agent {self.id} has died (age: {self.age}, energy: {self.energy}).饿死与其他")
+        print(f"Agent {self.id} has died (age: {self.age}, energy: {self.energy}).Starvation and other")
         return
         # write_death_to_csv(self.id) and record dead Agents to a CSV file
 
@@ -574,7 +574,7 @@ class Agent:
 
         # Randomly select two different agents from nearby_idle_agents
         while True:
-            selected_agents = random.sample(self.nearby_idle_agents, k=2)  # 随机选择两个不同的代理
+            selected_agents = random.sample(self.nearby_idle_agents, k=2)  # Randomly select two different agents
             if selected_agents[0].id != selected_agents[1].id:
                 break  # Ensure selected agents have different IDs
 
